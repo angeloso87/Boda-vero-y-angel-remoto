@@ -46,6 +46,9 @@
             transform: translateY(20px);
             width: 100%;
             padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .nos-casamos-wrapper {
@@ -79,10 +82,7 @@
         }
 
         .scroll-arrow-container {
-            position: absolute;
-            bottom: 40px;
-            left: 0;
-            right: 0;
+            margin-top: 100px;
             display: flex;
             justify-content: center;
             z-index: 30;
@@ -248,11 +248,11 @@
             <h1 class="text-5xl md:text-7xl mb-2 italic text-white">Vero & Angel</h1>
             <div class="divider"></div>
             <p class="text-lg serif tracking-widest opacity-90 text-white">21 de Marzo de 2026</p>
-        </div>
-        
-        <div class="scroll-arrow-container">
-            <div class="scroll-arrow" onclick="document.getElementById('countdown-section').scrollIntoView({behavior: 'smooth'})">
-                <i data-lucide="chevron-down" size="40" stroke-width="2" color="white"></i>
+            
+            <div class="scroll-arrow-container">
+                <div class="scroll-arrow" onclick="document.getElementById('countdown-section').scrollIntoView({behavior: 'smooth'})">
+                    <i data-lucide="chevron-down" size="40" stroke-width="2" color="white"></i>
+                </div>
             </div>
         </div>
     </header>
@@ -295,17 +295,29 @@
         <div class="bg-white p-8 text-center card-shadow border-t-4 border-[#b97600] flex flex-col items-center">
             <h3 class="text-xl italic tracking-wide">Ceremonia</h3>
             <div class="section-icon-prominent">
-                <!-- Imagen de Anillos proporcionada por el usuario -->
                 <img src="https://www.dropbox.com/scl/fi/ofl48cieyl83tdk2288jx/Anillos.png?rlkey=9df2tlhwc0ntxryzuugo5i9lw&st=4whkq6oi&raw=1" alt="Icono Ceremonia">
             </div>
             <p class="text-sm text-gray-500 italic mb-1">16:30 Horas</p>
             <p class="text-sm font-semibold mb-8">Los Clarines 3050, Macul</p>
             <a href="https://www.google.com/maps/search/?api=1&query=Los+Clarines+3050+Macul" target="_blank" class="btn-gold-action">¿Cómo llegar?</a>
         </div>
+
+        <div class="bg-white p-8 text-center card-shadow border-t-4 border-[#b97600] flex flex-col items-center">
+            <h3 class="text-xl italic tracking-wide px-2 leading-tight">Transmisión en vivo de nuestra Boda</h3>
+            <div class="section-icon-prominent">
+                <img src="https://www.dropbox.com/scl/fi/34afeqp3qgamf71yhv7ya/copas.png?rlkey=zix5lafqq2jz3bmkvnja2nf6v&st=zxijnkaq&raw=1" alt="Icono Transmisión" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3168/3168014.png'">
+            </div>
+            <p class="text-xs text-gray-500 italic leading-relaxed mb-6 px-4">
+                Nos encantaría contar contigo en este día tan importante. Enviaremos un enlace para que puedas presenciar nuestra unión civil en vivo, desde donde estés.
+            </p>
+            <div class="text-[10px] uppercase tracking-widest text-[#b97600] font-semibold">
+                ¡Próximamente enlace aquí!
+            </div>
+        </div>
     </div>
 
-    <!-- REGALOS Y DRESS CODE -->
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 px-6 pb-12">
+    <!-- REGALOS -->
+    <div class="max-w-5xl mx-auto px-6 pb-20">
         <div class="bg-white p-8 text-center card-shadow border-t-4 border-[#b97600] flex flex-col items-center">
             <h3 class="text-xl italic tracking-wide">Regalos</h3>
             <div class="section-icon-prominent">
@@ -318,8 +330,7 @@
         </div>
     </div>
 
-
-    <!-- MODALES -->
+    <!-- MODAL REGALOS -->
     <div id="gift-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-[2000] p-6 backdrop-blur-sm" onclick="hideGiftModal()">
         <div class="bg-white p-8 max-sm w-full relative" onclick="event.stopPropagation()">
             <h4 class="text-lg italic mb-6 text-center">Datos Bancarios</h4>
@@ -332,7 +343,6 @@
             <button id="copy-btn" onclick="copyFullAccount()" class="btn-gold-action w-full mt-8">Copiar Datos de Cuenta</button>
         </div>
     </div>
-
 
     <footer class="py-12 text-center bg-white border-t border-gray-100">
         <p class="serif italic text-xl">Vero & Angel</p>
@@ -378,8 +388,6 @@
 
         function showGiftModal() { document.getElementById('gift-modal').style.display = 'flex'; }
         function hideGiftModal() { document.getElementById('gift-modal').style.display = 'none'; }
-        function showDressCodeModal() { document.getElementById('dresscode-modal').style.display = 'flex'; }
-        function hideDressCodeModal() { document.getElementById('dresscode-modal').style.display = 'none'; }
         
         function copyFullAccount() {
             const fullDetails = `Titular: Angel Nuñez\nBanco: Banco Falabella\nRUT: 26.798.660-6\nTipo: Cuenta Corriente\nN°: 19830675976`;
@@ -403,15 +411,6 @@
                 btn.style.borderColor = '';
             }, 2500);
         }
-
-        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('form-name').value;
-            const rut = document.getElementById('form-rut').value;
-            const att = document.getElementById('form-attendance').value;
-            const text = `¡Hola! Confirmo mi asistencia para la boda. Nombre: ${name}, RUT: ${rut}, Asistencia: ${att}.`;
-            window.open(`https://wa.me/56962993703?text=${encodeURIComponent(text)}`, '_blank');
-        });
     </script>
 </body>
 </html>
