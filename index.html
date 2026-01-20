@@ -27,6 +27,26 @@
             font-family: 'Libre Baskerville', serif;
         }
 
+        /* Pantalla de Bienvenida */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .splash-content {
+            max-width: 300px;
+            padding: 20px;
+        }
+
+        /* Hero Section */
         .hero-section {
             height: 100vh;
             background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.3)), url('https://lh3.googleusercontent.com/u/0/d/1LR9cNOTKwwM8XrhIzL8s5tG_u16IY89O') no-repeat;
@@ -156,6 +176,43 @@
             cursor: pointer;
         }
 
+        .btn-outline-gold {
+            display: inline-block;
+            width: 100%;
+            max-width: 260px;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1.5px solid var(--accent-color);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            font-size: 11px;
+            padding: 14px 10px;
+            text-align: center;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        /* Estilo para el botón simulado desactivado */
+        .btn-gold-disabled {
+            display: inline-block;
+            width: 100%;
+            max-width: 260px;
+            background-color: #d4a758; 
+            color: rgba(255,255,255,0.9);
+            border: 1.5px solid #d4a758;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            font-size: 10px;
+            padding: 14px 10px;
+            text-align: center;
+            border-radius: 2px;
+            cursor: default;
+            opacity: 0.8;
+        }
+
         .countdown-box {
             background: white;
             padding: 15px 5px;
@@ -177,7 +234,7 @@
             height: 80px;
         }
 
-        .section-icon-prominent img, .section-icon-prominent svg {
+        .section-icon-prominent img {
             max-height: 100%;
             width: auto;
             object-fit: contain;
@@ -227,9 +284,28 @@
         }
     </style>
 </head>
-<body>
+<body class="overflow-hidden">
 
-    <!-- Botón de música -->
+    <!-- VENTANA DE BIENVENIDA -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <p class="uppercase tracking-[0.3em] text-[10px] mb-4 text-gray-400">¡Bienvenidos!</p>
+            <h2 class="text-3xl italic mb-2 text-gray-800">Vero & Angel</h2>
+            <div class="w-12 h-[1px] bg-gray-300 mx-auto my-6"></div>
+            <p class="serif italic text-gray-600 mb-8">¿Deseas acompañar tu lectura con música?</p>
+            
+            <div class="flex flex-col gap-3 items-center">
+                <button onclick="startExperience(true)" class="btn-gold-action w-full flex items-center justify-center gap-2">
+                    <i data-lucide="music-2" size="16"></i> Sí, por favor
+                </button>
+                <button onclick="startExperience(false)" class="btn-outline-gold w-full">
+                    No, gracias
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón de música (flotante) -->
     <div id="music-trigger" class="music-btn twinkle-effect">
         <i data-lucide="music" size="24"></i>
     </div>
@@ -305,12 +381,12 @@
         <div class="bg-white p-8 text-center card-shadow border-t-4 border-[#b97600] flex flex-col items-center">
             <h3 class="text-xl italic tracking-wide px-2 leading-tight">Transmisión en vivo de nuestra Boda</h3>
             <div class="section-icon-prominent">
-                <img src="https://www.dropbox.com/scl/fi/34afeqp3qgamf71yhv7ya/copas.png?rlkey=zix5lafqq2jz3bmkvnja2nf6v&st=zxijnkaq&raw=1" alt="Icono Transmisión" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3168/3168014.png'">
+                <img src="https://www.dropbox.com/scl/fi/eo42f6irp2m4xpav692sx/icon-en-vivo.png?rlkey=zwymintyy65k3mony38r5f7ai&st=pxjbfo48&raw=1" alt="Icono Transmisión en Vivo">
             </div>
-            <p class="text-xs text-gray-500 italic leading-relaxed mb-6 px-4">
+            <p class="text-xs text-gray-500 italic leading-relaxed mb-8 px-4">
                 Nos encantaría contar contigo en este día tan importante. Enviaremos un enlace para que puedas presenciar nuestra unión civil en vivo, desde donde estés.
             </p>
-            <div class="text-[10px] uppercase tracking-widest text-[#b97600] font-semibold">
+            <div class="btn-gold-disabled">
                 ¡Próximamente enlace aquí!
             </div>
         </div>
@@ -351,6 +427,20 @@
 
     <script>
         lucide.createIcons();
+
+        // Manejo de la pantalla de bienvenida
+        function startExperience(playMusic) {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            splash.style.visibility = 'hidden';
+            document.body.classList.remove('overflow-hidden');
+            
+            if (playMusic) {
+                toggleMusic(true);
+            }
+        }
+
+        // Countdown logic
         const targetDate = new Date("Mar 21, 2026 16:30:00").getTime();
         function updateCountdown() {
             const now = new Date().getTime();
@@ -365,27 +455,33 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
+        // Music logic
         const musicBtn = document.getElementById('music-trigger');
         const audio = document.getElementById('wedding-audio');
         let playing = false;
 
-        musicBtn.addEventListener('click', () => {
-            if (playing) { 
+        function toggleMusic(shouldPlay) {
+            if (shouldPlay === undefined) shouldPlay = !playing;
+            
+            if (!shouldPlay) { 
                 audio.pause(); 
                 musicBtn.classList.remove('playing'); 
                 musicBtn.classList.add('twinkle-effect');
                 musicBtn.innerHTML = '<i data-lucide="music" size="24"></i>'; 
-            }
-            else { 
+                playing = false;
+            } else { 
                 audio.play(); 
                 musicBtn.classList.add('playing'); 
                 musicBtn.classList.remove('twinkle-effect');
                 musicBtn.innerHTML = '<i data-lucide="pause" size="24"></i>'; 
+                playing = true;
             }
-            playing = !playing;
             lucide.createIcons();
-        });
+        }
 
+        musicBtn.addEventListener('click', () => toggleMusic());
+
+        // Modal logic
         function showGiftModal() { document.getElementById('gift-modal').style.display = 'flex'; }
         function hideGiftModal() { document.getElementById('gift-modal').style.display = 'none'; }
         
